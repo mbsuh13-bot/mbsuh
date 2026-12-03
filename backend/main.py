@@ -12,6 +12,14 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 
+CAPITALS = {
+"한국": "서울",
+"대한민국": "서울",
+"미국": "워싱턴 D.C.",
+"일본": "도쿄",
+"중국": "베이징",
+}
+
 PLANETS = {
     "수성": "1번째",
     "금성": "2번째",
@@ -23,9 +31,17 @@ PLANETS = {
     "해왕성": "8번째",
 }
 
-# '지구는'과 같은 짧은 질문 형식만 받습니다.
-PLANET_QUESTION = re.compile(
-    r"(?:(수성|금성|지구|화성|목성|토성|천왕성|해왕성)(?:는|은))"
+CURRENCIES = {
+    "한국": "원",
+    "미국": "달러",
+    "일본": "엔",
+    "중국": "위안",
+    "영국": "파운드",
+}
+
+# '화폐는'과 같은 짧은 질문 형식만 받습니다.
+CURRENCIES_QUESTION = re.compile(
+    r"(?:(한국|미국|일본|중국|영국)(?:는|은))"
     r"\s*(?:뭐(?:야|예요|죠)?|알려\s*줘)?\s*[?!.]*\s*"
 )
 
@@ -35,9 +51,9 @@ class Question(BaseModel):
 
 @app.post("/chat")
 def chat(data: Question):
-    match = PLANET_QUESTION.fullmatch(data.question.strip())
+    match = CURRENCIES_QUESTION.fullmatch(data.question.strip())
     if match:
-        planet = match.group(1)
-        return {"answer": f"{PLANETS[planet]}입니다."}
+        currency = match.group(1)
+        return {"answer": f"{CURRENCIES[currency]}입니다."}
 
     return {"answer": "해당 정보가 없습니다."}
